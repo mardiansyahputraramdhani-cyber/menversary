@@ -74,7 +74,7 @@
     }
 
     .desk-props { position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
-    .prop-coffee { position: absolute; top: 14px; left: 12px; width: 82px; height: 82px; filter: drop-shadow(0 12px 16px rgba(34, 18, 6, 0.28)); }
+    .prop-coffee { position: absolute; top: 8px; left: 6px; width: 58px; height: 58px; opacity: 0.72; filter: drop-shadow(0 10px 14px rgba(34, 18, 6, 0.24)); }
     .steam-path { animation: steamRise 3.4s ease-in-out infinite; transform-origin: center; }
     .steam-path.delay { animation-delay: 1.1s; }
 
@@ -102,7 +102,7 @@
     .p7 { width: 11px; height: 7px; bottom: 38%; right: 8%; transform: rotate(42deg); }
 
     @media (min-width: 768px) {
-      .prop-coffee { width: 115px; height: 115px; top: 24px; left: 28px; }
+      .prop-coffee { width: 115px; height: 115px; top: 24px; left: 28px; opacity: 1; }
       .prop-tulip-bl { width: 160px; height: 205px; bottom: 20px; left: 16px; }
       .prop-rose-tr { width: 185px; height: 185px; top: -4px; right: 14px; }
       .prop-tulip-br { width: 140px; height: 180px; bottom: 18px; right: 26px; }
@@ -120,11 +120,12 @@
 
     #envelope-stage {
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 36px 16px 72px;
+      padding: 28px 14px 44px;
       position: relative;
       z-index: 10;
       transition: opacity 0.6s ease, transform 0.6s ease;
@@ -132,7 +133,7 @@
 
     #envelope-stage.is-leaving { opacity: 0; transform: translateY(-22px) scale(0.96); pointer-events: none; }
 
-    .stage-heading-wrap { text-align: center; margin-bottom: 24px; max-width: 480px; }
+    .stage-heading-wrap { text-align: center; margin-bottom: 18px; max-width: 480px; }
     .stage-pill {
       display: inline-flex;
       align-items: center;
@@ -152,14 +153,15 @@
     .stage-title { margin: 0; font-size: clamp(28px, 5.2vw, 42px); font-weight: 700; color: #2c1e12; line-height: 1.2; text-shadow: 0 2px 10px rgba(255, 250, 235, 0.7); }
     .stage-subtitle { margin: 6px 0 0; font-size: 15px; color: #573b26; font-weight: 500; text-shadow: 0 1px 6px rgba(255, 250, 235, 0.65); }
 
-    .desk-showcase { width: 100%; max-width: 1060px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
-    .polaroid-pair-mobile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; width: 100%; }
+    .desk-showcase { width: 100%; max-width: 1060px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
+    .polaroid-pair-mobile { display: flex; flex-direction: row; align-items: flex-start; justify-content: center; gap: 16px; width: 100%; max-width: 400px; padding: 0 4px; }
 
     .polaroid-card {
       position: relative;
-      width: min(230px, 76vw);
+      width: calc(50% - 8px);
+      max-width: 178px;
       background: #fffefb;
-      padding: 10px 10px 12px;
+      padding: 8px 8px 10px;
       border-radius: 4px;
       border: 1px solid rgba(168, 145, 118, 0.35);
       box-shadow: 0 14px 28px -10px rgba(44, 26, 10, 0.3), 0 2px 6px rgba(44, 26, 10, 0.08);
@@ -174,14 +176,14 @@
       .polaroid-left { order: 1; }
       .envelope-center { order: 2; }
       .polaroid-right { order: 3; }
-      .polaroid-card { width: 210px; padding: 12px 12px 14px; }
+      .polaroid-card { width: 210px; max-width: none; padding: 12px 12px 14px; }
     }
 
-    .polaroid-left { transform: rotate(-4.5deg); }
-    .polaroid-right { transform: rotate(4.5deg); }
+    .polaroid-left { transform: rotate(-3.5deg); }
+    .polaroid-right { transform: rotate(3.5deg); }
     .polaroid-card:hover { transform: rotate(0deg) translateY(-4px) scale(1.03) !important; z-index: 15; }
 
-    .polaroid-tape { position: absolute; top: -11px; left: 50%; width: 74px; height: 20px; box-shadow: 0 2px 6px rgba(44, 36, 29, 0.14); pointer-events: none; }
+    .polaroid-tape { position: absolute; top: -9px; left: 50%; width: 56px; height: 16px; box-shadow: 0 2px 6px rgba(44, 36, 29, 0.14); pointer-events: none; }
     .tape-yellow { transform: translateX(-50%) rotate(3deg); background: repeating-linear-gradient(45deg, rgba(253, 224, 71, 0.72), rgba(253, 224, 71, 0.72) 6px, rgba(251, 191, 36, 0.48) 6px, rgba(251, 191, 36, 0.48) 12px); }
     .tape-rose { transform: translateX(-50%) rotate(-3deg); background: repeating-linear-gradient(-45deg, rgba(254, 205, 211, 0.78), rgba(254, 205, 211, 0.78) 6px, rgba(253, 164, 175, 0.48) 6px, rgba(253, 164, 175, 0.48) 12px); }
 
@@ -265,10 +267,15 @@
     .slide-dot { width: 7px; height: 7px; border-radius: 9999px; border: none; padding: 0; background: rgba(120, 74, 34, 0.28); cursor: pointer; transition: transform 0.2s ease, background 0.2s ease; }
     .slide-dot.is-active { background: var(--wax-top); transform: scale(1.3); }
 
-    .polaroid-caption { margin: 6px 0 0; font-size: 16.5px; font-weight: 600; color: #44403c; line-height: 1.2; min-height: 20px; }
+    .polaroid-caption { margin: 6px 0 0; font-size: 13.5px; font-weight: 600; color: #44403c; line-height: 1.25; min-height: 34px; }
+
+    @media (min-width: 900px) {
+      .polaroid-tape { width: 74px; height: 20px; top: -11px; }
+      .polaroid-caption { font-size: 16.5px; line-height: 1.2; min-height: 20px; }
+    }
 
     .envelope-center { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
-    .envelope-container { position: relative; width: 310px; max-width: 88vw; aspect-ratio: 16 / 11; perspective: 1100px; cursor: pointer; filter: drop-shadow(0 26px 34px rgba(34, 18, 6, 0.36)); }
+    .envelope-container { position: relative; width: 285px; max-width: 82vw; aspect-ratio: 16 / 11; perspective: 1100px; cursor: pointer; filter: drop-shadow(0 26px 34px rgba(34, 18, 6, 0.36)); }
     @media (min-width: 640px) { .envelope-container { width: 360px; } }
 
     .envelope-back { position: absolute; inset: 0; background: linear-gradient(160deg, #dfcaa8 0%, #cdb18a 100%); border-radius: 12px; overflow: hidden; }
@@ -590,8 +597,7 @@
         <footer class="letter-footer fade-item">
           <div class="footer-row">
             <div>
-              <p class="sign-label">Dari yang selalu nungguin kamu senyum,</p>
-              <p class="sign-name font-serif"><strong>Kaka</strong></p>
+              <p class="sign-label font-serif" style="font-size:15px; font-style:italic; color:#2c241d;">From the guy who’s learning how to love you better.</p>
             </div>
             <button id="hug-voucher-btn" type="button" class="hug-btn"><span>Kirim Peluk Pagi 🤍</span></button>
           </div>
